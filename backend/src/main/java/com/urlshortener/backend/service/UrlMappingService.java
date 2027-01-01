@@ -12,6 +12,7 @@ public class UrlMappingService {
 
     private final UrlMappingRepository urlMappingRepository;
 
+    //Constructor Injection
     public UrlMappingService(UrlMappingRepository urlMappingRepository) {
         this.urlMappingRepository = urlMappingRepository;
     }
@@ -23,10 +24,8 @@ public class UrlMappingService {
 
         return urlMappingRepository.save(urlMapping);
     }
-
     // Find a URL mapping using short code
     public Optional<UrlMapping> getUrlMapping(String shortCode) {
-
         return urlMappingRepository.findById(shortCode);
     }
 }
